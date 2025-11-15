@@ -1,0 +1,24 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>ხარჯის დეტალები</h2>
+
+<h3><%= expense.name %></h3>
+<p><strong>თანხა:</strong> <%= expense.amount.toFixed(2) %> $</p>
+<p><strong>თარიღი:</strong> <%= expense.date %></p>
+<p><strong>ID:</strong> <%= expense.id %></p>
+
+<div class="actions">
+  <a href="/update/<%= expense.id %>">განახლება</a>
+
+  <form
+    action="/delete/<%= expense.id %>"
+    method="POST"
+    onsubmit="return confirm('დარწმუნებული ხართ, რომ გსურთ წაშლა?');"
+  >
+    <button class="btn" type="submit">წაშლა</button>
+  </form>
+</div>
+
+<p><a href="/" class="back-link">უკან დაბრუნება</a></p>
+
+<%- include('../partials/footer.ejs') %>

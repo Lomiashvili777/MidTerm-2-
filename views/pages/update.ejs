@@ -1,0 +1,46 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>ხარჯის განახლება</h2>
+
+<% if (error) { %>
+<p class="error"><%= error %></p>
+<% } %>
+
+<form action="/update/<%= expense.id %>" method="POST">
+  <div>
+    <label for="name">დასახელება:</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      value="<%= expense.name %>"
+      required
+    />
+  </div>
+  <div>
+    <label for="amount">თანხა ($):</label>
+    <input
+      type="number"
+      id="amount"
+      name="amount"
+      step="0.01"
+      value="<%= expense.amount %>"
+      required
+    />
+  </div>
+  <div>
+    <label for="date">თარიღი:</label>
+    <input
+      type="date"
+      id="date"
+      name="date"
+      value="<%= expense.date %>"
+      required
+    />
+  </div>
+  <button class="btn" type="submit">ხარჯის განახლება</button>
+</form>
+
+<p><a href="/details/<%= expense.id %>" class="back-link">← გაუქმება</a></p>
+
+<%- include('../partials/footer.ejs') %>

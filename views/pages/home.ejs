@@ -1,0 +1,47 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>თქვენი ხარჯები</h2>
+
+<form class="search-form" action="/" method="GET">
+  <input type="text" name="category" value="<%= currentCategory %>" />
+  <button class="btn" type="submit">Search</button>
+  <% if (currentCategory) { %>
+  <a href="/">გასუფთავება</a>
+  <% } %>
+</form>
+
+<% if (expenses && expenses.length > 0) { %>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>სახელი</th>
+      <th>კატეგორია</th>
+      <th>თანხა (GEL)</th>
+      <th>თარიღი</th>
+      <th>ქმედება</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% expenses.forEach(expense => { %>
+    <tr>
+      <td><%= expense.id %></td>
+      <td><%= expense.name %></td>
+      <td><%= expense.category %></td>
+      <td><%= expense.amount.toFixed(2) %></td>
+      <td><%= expense.date %></td>
+      <td>
+        <a href="/details/<%= expense.id %>">დეტალები</a>
+        |
+        <a href="/update/<%= expense.id %>">განახლება</a>
+      </td>
+    </tr>
+    <% }); %>
+  </tbody>
+</table>
+<% } else { %>
+<p>
+  ხარჯები ვერ მოიძებნა. <% if (currentCategory) { %> **კატეგორიით:** "**<%=
+  currentCategory %>**" <% } %>
+</p>
+<% } %> <%- include('../partials/footer.ejs') %>
